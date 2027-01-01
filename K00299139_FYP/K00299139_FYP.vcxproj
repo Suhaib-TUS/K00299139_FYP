@@ -23,6 +23,7 @@
     <ClInclude Include="code\Constants.h" />
     <ClInclude Include="code\Integrator.h" />
     <ClInclude Include="code\PhysicsEngine.h" />
+    <ClInclude Include="code\Simulation.h" />
     <ClInclude Include="code\Vector3D.h" />
   </ItemGroup>
   <ItemGroup>
@@ -30,6 +31,7 @@
     <ClCompile Include="code\Integrator.cpp" />
     <ClCompile Include="code\main.cpp" />
     <ClCompile Include="code\PhysicsEngine.cpp" />
+    <ClCompile Include="code\Simulation.cpp" />
     <ClCompile Include="code\Vector3D.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

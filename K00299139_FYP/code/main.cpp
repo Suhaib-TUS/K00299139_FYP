@@ -2,6 +2,8 @@
 #include "CelestialBody.h"
 #include "PhysicsEngine.h"
 #include "Integrator.h"
+#include "Simulation.h"
+
 
 using namespace std;
 
@@ -21,31 +23,24 @@ int main()
         Vector3D(0.0, 0.0, 0.0)
     );
 
-    PhysicsEngine physics;
-    Integrator integrator;
+    Simulation simulation(body1, body2);
 
+    double totalDuration = 600.0;
     double timeStep = 60.0;
 
-    Vector3D force = physics.calculateGravitationalForce(body1, body2);
+    simulation.run(totalDuration, timeStep);
 
-    physics.calculateAccelerations(body1, body2);
+    cout << "Simulation completed!\n";
 
-    integrator.semiImplicitEuler(body1, timeStep);
-    integrator.semiImplicitEuler(body2, timeStep);
-
-    cout << "Gravitational Force: "<< force.magnitude() << " N\n";
-
-    cout << body1.getName() << " Acceleration: "<< body1.getAcceleration().getX() << " m/s^2\n";
-
-    cout << body2.getName() << " Acceleration: "<< body2.getAcceleration().getX() << " m/s^2\n";
+    cout << "Simulation time: " << simulation.getCurrentTime() << " seconds\n\n";
 
     cout << body1.getName() << " position: " << body1.getPosition().getX() << " m\n";
 
-    cout << body2.getName() << " position: " << body2.getPosition().getX() << " m\n";
+    cout << body2.getName() << " position: " << body2.getPosition().getX() << " m\n\n";
 
     cout << body1.getName() << " velocity: " << body1.getVelocity().getX() << " m/s\n";
 
-    cout << body2.getName()  << " velocity: " << body2.getVelocity().getX() << " m / s\n";
+    cout << body2.getName() << " velocity: " << body2.getVelocity().getX() << " m/s\n";
 
     return 0;
 }
